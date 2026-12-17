@@ -25,7 +25,7 @@ describe("balance shortcut context", () => {
     const context = createBalanceShortcutContext(secondAsset, secondAsset.id, 2_500_000n);
 
     expect(context).not.toBeNull();
-    if (!context) throw new Error("Expected a balance shortcut context");
+    if (context === null) throw new Error("Expected a balance shortcut context");
     expect(context.assetId).toBe(secondAsset.id);
     expect(context.spendableUnits).toBe(2_500_000n);
     expect(context.groupLabel).toContain(secondAsset.issuer);

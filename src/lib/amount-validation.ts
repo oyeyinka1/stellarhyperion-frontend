@@ -25,7 +25,10 @@ function normalizeAmount(raw: string): string {
     }
     if (character === ".") hasDecimalSeparator = true;
     const codePoint = character.codePointAt(0);
-    if (codePoint === undefined) continue;
+    if (codePoint === undefined) {
+      normalized += character;
+      continue;
+    }
     const digitStart = decimalDigitStarts.find(
       (start) => codePoint >= start && codePoint <= start + 9,
     );
